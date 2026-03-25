@@ -1,0 +1,192 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Trim Size: 9.75in x 6.5in
+%% Text Area: 8in (include Runningheads) x 5in
+%% ws-m3as.tex   :   28-9-2018
+%% Tex file to use with ws-m3as.cls written in Latex2E.
+%% The content, structure, format and layout of this style file is the
+%% property of World Scientific Publishing Co. Pte. Ltd.
+%% Copyright 2018 by World Scientific Publishing Co.
+%% All rights are reserved.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+
+\documentclass{ws-m3as}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+
+\begin{document}
+
+\markboth{F. Turoboś, P. Koneczny, K. Szewczyk, K. Szymańska-Dębowska, M. Borowska-Stefańska, S. Wiśniewski, M. Radziejewski, J. Kozioł}{An application of Neural ODE towards traffic flow modelling}
+
+%%%%%%%%%%%%%%%%%%% Publisher's Area please ignore %%%%%%%%%%%%%%%%%%%%%%%
+%
+\catchline{}{}{}{}{}
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\title{An application of Neural ODE towards traffic flow modelling}
+
+\author{F. Turoboś\footnote{Typeset names in 8 pt Roman. Use the footnote to indicate the
+present or permanent address of the author.}}
+
+\address{Institute of Theoretical and Applied Informatics, Polish Academy of Sciences
+Bałtycka 5, 44-100 Gliwice, Poland,\\
+Institute of Mathematics of the Lodz University Technology, Aleje Politechniki 8, 93-590 Łódź, Poland,\\
+filip.turobos@p.lodz.pl}
+
+\author{TODO -- wpiszcie swoje maile}
+
+\address{TODO -- proszę.}
+
+\maketitle
+
+\begin{history}
+\received{(Day Month Year)}
+\revised{(Day Month Year)}
+%\accepted{(Day Month Year)}
+\comby{(xxxxxxxxxx)}
+\end{history}
+
+\begin{abstract}
+The article presents a novel application of NODE (Neural Ordinary Differential Equations) framework in the problem of modelling the traffic behaviour in the cities of moderate size. The mathematical analysis of the applied model is backed up with the data-driven adjustment and comparison of the obtained empirical results with the historical data.
+
+TODO: Dopisać coś o rezultatach
+\end{abstract}
+
+\keywords{Traffic prediction; Neural networks; Neural ODE.}
+
+\ccode{AMS Subject Classification: 68T07, % Artificial neural networks and deep learning
+76A30} % Traffic and pedestrian flow models
+
+
+\section{Introduction and motivation}	
+
+Neural Ordinary Differential Equations (NODEs) represent a significant advancement in deep learning, bridging neural networks with the mathematical rigour of differential equations to model complex systems, whose dynamics are dependent on continuous time. In contrast to conventional discrete-time models that generate forecasts at predetermined intervals (e.g., every 5 or 15 min), NODEs conceptualize flow and traffic mechanics as a continuous-time process \cite{Rajagopal2025MetaTemporalHGNN}. Such systems are able to represent smooth\footnote{Not necessarily in the differentiable sense of being of $C^\infty$ class.} transitions and changing traffic situations more naturally. creating a stark contrast to limiting, rigid time steps. 
+NODEs more accurately depict real-world traffic dynamics, particularly over extended time periods, by modelling the derivative of the hidden state and resolving it via an ODE solver. 
+This makes forecasting with NODE-based models immune to the big changes and rapid, inaccurate swings that may happen with stepwise forecasts. Another reason which enables NODEs to perform better in long-term predictions is the fact that they avoid stacking multiple discrete layers. Instead, they learn a continuous trajectory which -- to some extent -- can lower model complexity and memory use. Lastly, such methods enable dynamically altering time-step granularity, allowing to conserve resources for stable traffic periods (like night hours) and focus the computational power for events such as congestion spikes, which often cause observable rapid fluctuations.
+
+In urban traffic modeling, NODEs and their extensions have enabled more accurate, flexible, and interpretable predictions of traffic flow by capturing both spatial and temporal dependencies which are implicitly present in the city road networks.\cite{Ni2023Diffusion,Peixiao2023AttentionNODE,Ma2024SpatioTemporalEGNN,Zhou2021UrbanFlowNODE} 
+Unlike their traditional discrete counterparts, NODE-based frameworks treat the evolution of traffic (perceived as a state of the structure representing transport network) as a continuous process, allowing for seamless integration of real-world data and physical laws.\cite{Rajagopal2025MetaTemporalHGNN,Lyu2025NeuralOperators,Cao2024LaplaceOperator} Recent research demonstrates that NODEs outperform many baseline methods in prediction accuracy, computational efficiency, and adaptability to dynamic urban environments (e.g. \refcite{Ni2023Diffusion}, for very detailed numerical comparisons on well-established datasets see section \textit{Benchmark analysis} of \refcite{Rajagopal2025MetaTemporalHGNN} as well as \refcite[Section 5]{Peixiao2023AttentionNODE}). 
+
+The brilliance of the presented results does not change the fact that a multitude of challenges remain regarding aspects such as computational costs \cite{Jin2022DynamicGraphODE} and integrating domain-specific knowledge \cite{Ma2025NODESpatioTemporal} with data-driven models for increased accuracy and interpretability, as this aspect still poses significant difficulties \cite{Janowicz02042020,Peixiao2023AttentionNODE}. 
+
+Most of the articles in this field are utilizing the data from Asia and America, with minor presence of Western Europe data. This paper addresses the research gap related to that, as our results relate mostly to the Eastern European cities of medium-large size.
+
+The paper begins with a brief but meticulous review of the recent advances in the field of mathematically rigorous traffic prediction, which synthesizes foundational theory, methodological advances, and practical applications of NODEs and related approaches in city traffic modelling. The second main part provides the reader with brief introduction to Neural ODEs and is included for two reasons -- to make the paper self-contained as well as to encourage the Reader to get acquainted with these methods. What follows is the discussion of the dataset and the methodology of our approach. The penultimate section is devoted to discussion of the obtained results. The last part is the conclusion, discussing the obtained results and possible further directions for the research. 
+
+\section{A brief overview of recent results}
+
+The selected studies span various aspects of NODE applications in traffic modeling, including foundational theory 6, advanced network structures 25, and interdisciplinary approaches integrating physical laws
+
+\subsection{Advancement in traffic prediction accuracy via NODEs}
+
+NODEs have been shown to significantly improve traffic prediction accuracy by capturing dynamic spatial-temporal patterns that traditional models struggle with 25. Innovations such as diffusion graph neural ODE networks address challenges related to spatial-temporal dependencies 2, while spatio-temporal attentional NODEs enhance long-term temporal dependency capture 5.
+
+The research highlights the potential of NODEs to transform urban traffic modeling by providing a flexible framework that can adapt to complex spatiotemporal dynamics 125. The quality of research varies; however, many studies demonstrate robust methodologies with significant improvements over traditional models 713. The integration of physical laws into NODE frameworks offers promising avenues for enhancing predictive accuracy under varying conditions \cite{Liu2023GraphbasedMN}.
+
+
+
+\subsection{Bibliometrical analysis}
+
+Differences among studies often relate to the specific network architectures employed and the datasets used for validation.
+
+\subsection{NODE-related challenges}
+Two main challenges remain when dealing with NODE-based models. The first one relates to the issue of increasing the computational efficiency of such models without sacrificing prediction accuracy advantage over classical, temporal step-wise approaches. Addressing this issue could make NODE-based models viable for a multitude of real-time applications.
+
+The second challenge focuses on integrating physical laws into NODE frameworks. Understanding the way we could weave these into the working flow of such models could enhance their robustness under diverse conditions. Such integration of physics-informed methods to enhance model robustness and accuracy under dynamically changing conditions is a recurring theme in most recent research in this topic \cite{Liu2023GraphbasedMN}, albeit -- to the best of our knowledge -- no decisive breakthrough in this field has been made so far, despite several promising directions.
+
+While significant progress has already been made using Neural Ordinary Differential Equations for urban traffic modelling, ongoing research is still necessary to address existing challenges and explore new opportunities for improvement.
+
+\section{Modelling with NODEs -- the outline}
+
+\section{Data and methods}
+
+\section{Results and discussion}
+
+\section{Conclusion}
+
+%\section{Illustrations and Photographs}
+%Figures are to be inserted in the text nearest their first
+%reference. eps files or postscript files are preferred. If
+%photographs are to be used, only black and white ones are acceptable.
+%
+%\begin{figure}[pb]
+%\centerline{\includegraphics[width=1.8in]{m3asf1}}
+%\vspace*{8pt}
+%\caption{A schematic illustration of dissociative recombination. The
+%direct mechanism, 4m$^2_\pi$ is initiated when the
+%molecular ion S$_{\rm L}$ captures an electron with kinetic energy.}
+%\end{figure}
+%
+%Figures are to be sequentially numbered in Arabic numerals.
+%Centralize the caption and place it below the figure.
+%Typeset in 8 pt Times Roman with
+%baselineskip of 10~pt. Use double spacing between a
+%caption and the text that follows immediately.
+%
+%Previously published material must be accompanied by written
+%permission from the author and publisher.
+%
+%\section{Tables}
+%Tables should be inserted in the text as close to the point of
+%reference as possible. Some space should be left above and below
+%the table.
+%
+%\begin{table}[ht]
+%\tbl{Comparison of acoustic for frequencies for piston-cylinder problem.}
+%{\begin{tabular}{@{}cccc@{}} \toprule
+%Piston mass & Analytical frequency & TRIA6-$S_1$ model &
+%\% Error \\
+%& (Rad/s)$^{\rm a}$ & (Rad/s)$^{\rm b}$ \\ \colrule
+%1.0\hphantom{00} & \hphantom{0}281.0 & \hphantom{0}280.81 & 0.07 \\
+%0.1\hphantom{00} & \hphantom{0}876.0 & \hphantom{0}875.74 & 0.03 \\
+%0.01\hphantom{0} & 2441.0 & 2441.0\hphantom{0} & 0.0\hphantom{0} \\
+%0.001 & 4130.0 & 4129.3\hphantom{0} & 0.16\\ \botrule
+%\end{tabular}}
+%\begin{tabnote}
+%Table notes
+%\end{tabnote}
+%\begin{tabfootnote}
+%\tabmark{a} Table footnote A\\
+%\tabmark{b} Table footnote B
+%\end{tabfootnote}
+%\end{table}
+%
+%Tables should be numbered sequentially in the text in Arabic
+%numerals. Captions are to be centralized above the tables.
+%Typeset tables and captions in 8 pt Times Roman with
+%baselineskip of 10 pt.
+%
+%If tables need to extend over to a second page, the continuation
+%of the table should be preceded by a caption, e.g.~``Table 2.
+%({\it Continued})''
+%
+%Items may also be numbered in lowercase roman numerals:
+%\begin{romanlist}[(ii)]
+%\item item one
+%\item item two
+%\begin{romanlist}[(b)]
+%\item Lists within lists can be numbered with lowercase roman letters,
+%\item second item.
+%\end{romanlist}
+%\end{romanlist}
+%
+%
+%\section{Footnotes}
+%Footnotes should be numbered sequentially in superscript
+%alphabets.\footnote{Footnotes should be typeset in 8 pt
+%Times Roman at the bottom of the page.}
+
+\section*{Acknowledgment and funding information}
+
+
+
+\bibliography{alter}
+\bibliographystyle{ws-m3as}
+
+\end{document}
+
+%%Typeout the superscript citation as:-
+%%(1) word,\cite{aiz,am,lar} and word.\cite{aiz,am,lar}
+%%(2) word\cite{ba}: word\cite{ba}; word\cite{ba}?
+%%(3) See Ref.~\refcite{lar} --- to be cited at the text.
